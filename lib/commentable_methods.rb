@@ -56,6 +56,18 @@ module Juixe
           end
         end
 
+        def define_role_based_inflection_8(role)
+          if RUBY_VERSION.first >= '3'
+            has_many "#{role.to_s}_comments".to_sym,
+                     -> { where(role: role.to_s) },
+                     **has_many_options(role)
+          else
+            has_many "#{role.to_s}_comments".to_sym,
+                     -> { where(role: role.to_s) },
+                     has_many_options(role)
+          end
+        end
+
 
         def has_many_options(role)
           {:class_name => "Comment",
